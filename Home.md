@@ -16,8 +16,8 @@ have to worry about memory management, compatibility, hardware etc. Though I am 
 achieve this in an effective way yet but I definitely will.
 
 Here are some documents related to the language(in progress):
- - [Grammar](./language/grammar)
- - [Types](./language/types)
+ - [Grammar](grammar)
+ - [Types](types)
  - [Declarations](language/declarations)
  - [Expressions](language/expressions)
  - [Macro](language/macro)
