@@ -18,12 +18,12 @@ achieve this in an effective way yet but I definitely will.
 Here are some documents related to the language(in progress):
  - [Grammar](grammar)
  - [Types](types)
- - [Declarations](language/declarations)
- - [Expressions](language/expressions)
- - [Macro](language/macro)
- - [Language interpolation](language/interpolation)
- - [Packages](language/types)
- - [Standard library](language/stdlib)
+ - [Declarations](declarations)
+ - [Expressions](expressions)
+ - [Macro](macro)
+ - [Language interpolation](interpolation)
+ - [Packages](types)
+ - [Standard library](stdlib)
 
 ## Compiler
 
