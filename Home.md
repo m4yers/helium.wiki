@@ -26,5 +26,8 @@ Here are some documents related to the language(in progress):
  - [Standard library](stdlib)
 
 ## Compiler
+ - [Errors](errors)
 
 ## Test
+ - [Runner](runner.md)
+ - [Workflow](workflow.md)
