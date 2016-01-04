@@ -1,7 +1,7 @@
 # Helium Types
 It is not call Helium type system because there is no system yet;)
 
-## Typedefs
+## Type definitions
 Typedefs is a way to define a type simply by assigning a literal name to a type signature. For
 example we can define a new `Point` type like this:
 ```c
@@ -36,6 +36,27 @@ def Triangle = { a: Point, b: Point, c: Point }
 def Mesh = [Triangle;1024]
 ```
 
+## Type inferring
+Helium supports basic type inferring, meaning you do not have to declare a variable or function
+type as long as it clear from the following expression(initialization for variable or body of a
+function) what type it is gonna be, for example:
+```c
+// variable type inferring
+let a = 10;                      // let a: int = 10;
+let b = Point{ x = 10, y = 11 }; // let b: Point = Point{ x = 10, y = 11 };
+
+// function type inferring
+fn sum(a: int, y: int)           // fn sum(a: int, y: int): int
+{
+    a + b;
+}
+
+// variable type inferred from function call
+let c = sum(1,2);                // let c: int = sum(1,2);
+```
+Note to myself: the fn definition above should have type void since the single line in function
+body is actually a statement because it is terminated by semicolon.
+
 ## Primitives
 
 ### Boolean
@@ -45,10 +66,49 @@ tbd
 tbd
 
 ### Integer
-The very basic type for every language out there, so far I have implemented only the word(32-bit)
-size integer base type
+So far I have implemented only the word(32-bit) size signed integer base type:
+```c
+let a: int = 10;
+let b = -123;
+let c = a + b;
+```
 
 ### Pointer
+Though pointer is placed into the primitives group it is tricky as usual.
+
+#### Data
+Helium data pointer is pretty much like pointer in any other system language: it is a word size
+value that can be interpreted as an address to a memory location. When you take an address of
+a variable the type of the value is a pointer type:
+```c
+let a = 10;
+let b: &int = &a;
+
+// or with type inferring
+let b = &a;
+
+// dereferencing
+let c = *c;
+```
+As expected the pointer dereferencing is generally unsafe operation and it is up to you to make
+sure the value pointer points to is a valid typed block, compiler does not provide any checks
+whatsoever. There is a default pointer value called `nil`, please do not assume it is equal to `0`,
+since for development and debugging purposes I use different value.
+```c
+let a: &int = nil;
+let b = *a;         // bad idea
+```
+note that to declare a variable initialized to `nil` you need to provide its type explicitly
+because `nil` yields a typeless pointer value which makes it impossible to derive a correct type.
+
+Limitations:
+> currently it is only possible to take address of a variable directly, some time later i will
+generalize it to lvalue.
+
+#### Function
+tbd
+
+#### Pointer math
 
 ## Structured types
 ### Array
