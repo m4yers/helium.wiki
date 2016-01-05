@@ -154,13 +154,13 @@ after running this snippet `a` and `b` are completely separate record variables 
 values, no additional space is allocated except these two records, the values from `a` to `b` are
 just copied word-by-word.
 
-BUT, there is a trick you should not use;). Typecast allows you to create an alias(assign another
-name) to a value.
+tbd:
+BUT, there is a trick to avoid copying you should not use;) called aliasing:
 ```swift
 let a = Point{ x = 10, y = 11 };
-let b = a as Point; // alias
+let b: @Point = a;
 ```
-More on typecasts read in the corresponding part of the wiki.
+More on aliasing read in the corresponding part of the wiki.
 
 tbd:<br/>
 The copying of structured values works also across function borders when you pass an array or
@@ -286,3 +286,52 @@ Strings declared such as one above are all statically allocated, meaning they lo
 segment and it would be very stupid to try change this kind of strings.
 
 ## Type casts
+For example, you have an object of one type and for some reason you want to `view` it as another,
+to do so Helium provides a very simple typecast keyword `as`:
+```swift
+let a = [10, 12];
+let b = a as Point;
+a.x // 10
+a.y // 12
+```
+the second line above casts and array of two `int` to a similar structure of record `Point` which
+also contains two `int` values.
+
+In order to type successfully the types must be of the same type, so the following won't work:
+```swift
+let a = { x = 10, y = 11, z = 12 };
+let b = a as Point;
+```
+because `a` points to a record of 3 `int` values and type `Point` expects two.
+
+Or should scale properly in case of structured types:
+```swift
+let a = [Point{x = 10, y = 11}, Point{x = 12, y = 13}];
+let b = a as [int;4];
+b[0] // 10
+b[1] // 11 and so on
+```
+note though this kind of casting DOES copy the whole thing into a new location. To prevent copying
+you can use aliasing.
+
+Same scaling rules applies for pointer casts:
+```swift
+let a = [Point{x = 10, y = 11}, Point{x = 12, y = 13}];
+let b = &a;
+let c = b as &int;
+*c     // 10
+*(c+1) // 11
+```
+
+The example above can be one line shorter due to the record(and array) implementation details,
+so, getting pointer of a record is basically a matter of type casting anyway and you can write the
+same example like this:
+```swift
+let a = [Point{x = 10, y = 11}, Point{x = 12, y = 13}];
+let b = a as &int;
+*b     // 10
+*(b+1) // 11
+```
+
+## Aliasing
+Also you can call it referencing
