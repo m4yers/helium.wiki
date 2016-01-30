@@ -269,29 +269,27 @@ println! (str);
 ```
 
 ## Precedence and Association
-I am lazy to draw a table here an exert from helium bison file: 
 ```perl
 %precedence   LOWEST
 
-%precedence   EMARK
-%precedence   ASM
+%precedence   `!`
+%precedence   `asm`
 
-%precedence   AS TYPE
+%precedence   `as`
 
-%precedence   THEN
-%precedence   ELSE DO OF
-%precedence   EQ
-%left         OR
-%left         AND
-%nonassoc     GE LE EQEQ NEQ LT GT
-%left         MINUS PLUS
-%left         STAR DIVIDE
-%left         UMINUS
-%left         DOT COLON
+%precedence   `else`
+%precedence   `=`
+%left         `||`
+%left         `&&`
+%nonassoc     `>=` `<=` `==` `<>` `<` `>`
+%left         `-` `+`
+%left         `*` `/`
+%left         `-` #unary
+%left         `.` `:`
 %precedence   ID
-%precedence   LBRACK
-%precedence   LBRACE
-%precedence   LPAREN RPAREN
+%precedence   `[` `]`
+%precedence   `{` `}`
+%precedence   `(` `)`
 
 %precedence   HIGHEST
 ```
