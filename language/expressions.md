@@ -137,15 +137,136 @@ b = b - 1;
 assert! (*b == a[0].x);
 ```
 
-## Variables
-### lvalue and rvalue
-### Initialization Expressions
+## Values
+Usually values in program are of two types: `lvalue` or `rvalue`. `lvalue` is something that you
+can read from and write to, for example a variable or a memory location specified by pointer:
+`rvalue` is something that you can only read from but cannot write to, for example `int` literal:
+```rust
+let a = 10;
+let b = 20;
 
-## Functions
+a = 12;     // valid since a is lvalue and 10 is rvalue
+a = a;      // valid since both are lvalue
+12 = a;     // invalid since 12 is rvalue
+12 = 10;    // same
+```
 
-## Loops
+### Initialization and Assignment
+Consider this example:
+```rust
+let a = 10;
+let b = { x = 10, y = 20 };
+let c = [1,2,3]
+
+a = 10;
+b = { x = 10, y = 20 };
+c = [1,2,3]
+```
+First part is variables declaration and initializing them with appropriate literals. The second part
+is variable assignment using same literals. Any assignment in Helium is always a copy, so:
+```rust
+def Point = { x: int, y: int }
+let a = Point{ x = 10, y = 11 };
+let b = Point{ x = 12, y = 13 };
+
+a = b;
+```
+When `b` assigned to `a` in this example the whole memory block that belongs to `a` is copied to `b`,
+but they are still different memory locations:
+```rust
+assert! (a.x == b.x);
+assert! (a.y == b.y);
+assert! (&a <> &b);
+```
+
+## Function Calls
+Calling function in Helium is the same as in most mainstream languages:
+```rust
+fn sum(a: int, b: int) { a + b }
+fn main
+{
+    sum (40, 2)
+}
+```
+
+## Blocks
+*(TBD)*<br/>
+A block is a section of code surrounded by braces:
+```rust
+fn main
+{
+    let a = 10;
+
+    {
+        let a = 20;
+        assert! (a == 20);
+    }
+}
+```
+A block can be either a statement or expression depending on its place in code, the example above is
+a statement block, this example is expression block:
+```rust
+let a = { let a = 10; a };
+```
+Such a block opens a new variable and function namespace *BUT NOT* type namespace. As with functions
+the last expression not terminated by `;` is the result of the block.
+
+## Control Constructions
+There are two major types of control constructions: branching statements and loops. (TBD) All control
+constructions are extended from the Blocks and follow the same rules.
+
+### If
+`if` is a branching statement that is no different from other languages and allows you to execute
+code based on some conditions:
+```rust
+let c1 = 1;
+let c2 = 3;
+let a: int;
+if (c1 == 1)
+{
+    a = if (c2 == 10) { 10 } else { 20 };
+}
+else
+{
+    a = 100;
+}
+```
+In this example there are two possible code blocks to execute depending on the value in parentheses.
+In the first code block the variable `a` can be assigned either `10` or `20` depending on condition
+value of the `if` expression.
+
+### Loops
+There a two loops so far in Helium, they are pretty simple and have equivalents in other languages.
+At any point in time of execution a loop if `break` statement encountered the control flow escapes
+the most inner loop.
+
+#### For
+`for` loop in Helium is the way to iterate over integer range:
+```rust
+let a = 10;
+for (i = 0 to 10)
+{
+    // do stuff
+}
+```
+
+#### While
+`while` loop allows to execute a block of code until certain condition is met:
+```rust
+while (1)
+{
+    // infinite loop
+}
+```
 
 ## Macro
+Thus far there is no facility to define a macro in the language, but there are some built in macros,
+like `assert` and `println`:
+```rust
+let str = "Hello, World!";
+assert! (str <> nil);
+println! (str);
+```
 
 ## Precedence and Association
 I am lazy to draw a table here an exert from helium bison file: 
