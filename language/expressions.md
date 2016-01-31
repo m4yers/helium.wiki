@@ -268,12 +268,11 @@ assert! (str <> nil);
 println! (str);
 ```
 
-## Precedence and Association
+## Operator Precedence and Association
 ```perl
 %precedence   LOWEST
 
 %precedence   `!`
-%precedence   `asm`
 
 %precedence   `as`
 
