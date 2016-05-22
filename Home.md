@@ -16,18 +16,18 @@ have to worry about memory management, compatibility, hardware etc. Though I am 
 achieve this in an effective way yet but I definitely will.
 
 Here are some documents related to the language(in progress):
- - [Grammar](grammar)
+ - [Grammar-TBD](grammar)
  - [Types](types)
  - [Declarations](declarations)
  - [Expressions](expressions)
- - [Macro](macro)
- - [Language interpolation](interpolation)
- - [Packages](types)
- - [Standard library](stdlib)
+ - [Macro-TBD](macro)
+ - [Language interpolation-TBD](interpolation)
+ - [Packages-TBD](types)
+ - [Standard library-TBD](stdlib)
 
 ## Compiler
- - [Errors](errors)
+ - [Errors-TBD](errors)
 
 ## Test
- - [Runner](runner.md)
- - [Workflow](workflow.md)
+ - [Runner-TBD](runner.md)
+ - [Workflow-TBD](workflow.md)
